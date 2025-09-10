@@ -105,6 +105,6 @@ This page describes the **rules and permissions** for each status.
 
 📌 Related Documentation:
 
-* [[Submission Rules](https://github.com/NEAR-DevHub/nearn/wiki/Submission-Rules)](./Submission-Rules)
+* [[Submission Rules](https://github.com/NEAR-DevHub/nearn/wiki/Submission-Rules)]
 
 ---
