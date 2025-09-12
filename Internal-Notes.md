@@ -259,7 +259,7 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 * **When** the Sponsor adds a reply
 * **Then** the reply is displayed nested under the parent note with author and timestamp
 * **And** multiple replies appear in chronological order
-* **And** only the reply author or Admin can delete the reply
+* **And** only the reply author can delete the reply
 
 </details>
 
