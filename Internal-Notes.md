@@ -1,6 +1,6 @@
 ---
 
-# 📄 Notes Feature
+# 📄 Internal Notes
 
 ## 1. Overview
 
