@@ -229,9 +229,6 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 
 * **Then** the action is **blocked**
 
-* **Given** an Admin deletes any note
-
-* **Then** it is removed from the UI regardless of author
 
 </details>
 
@@ -252,9 +249,6 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 
 * **Then** the action is **blocked**
 
-* **Given** an Admin deletes any reply
-
-* **Then** it is removed from the UI regardless of author
 
 </details>
 
@@ -281,11 +275,3 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 
 ---
 
-This version now:
-
-* **Separates Copy Note vs Copy Reply ACs**
-* **Separates Delete Note vs Delete Reply ACs**
-* Explicitly states **Sponsors cannot delete notes/replies authored by other Sponsors**
-* Maintains full **GitHub Wiki-friendly formatting**
-
----
