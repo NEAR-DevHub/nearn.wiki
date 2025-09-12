@@ -1,3 +1,4 @@
+---
 
 # 📄 Internal Notes
 
@@ -16,6 +17,13 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 
 **Visibility:** Notes and replies are visible **only to the Sponsor and members of the Sponsor’s team**. Contributors (talents) **cannot see these notes or replies**.
 
+**Role Mapping for Authors:**
+When a note, reply, or comment is created, the system assigns the following roles:
+
+* **Listing Creator** → role: `Creator`
+* **Submission Creator** → role: `Talent`
+* **Other Sponsors** → role: `Sponsor`
+
 ---
 
 ## 2. Objectives
@@ -24,6 +32,7 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 * Support collaboration by allowing Sponsor team members to view and interact with Notes and Replies.
 * Ensure Notes and Replies remain **non-intrusive**, contextual, and traceable.
 * Enable auditability (who created/deleted/pinned/replied).
+* Clearly display the **author’s role (Creator, Talent, Sponsor)** on each note/reply/comment.
 
 ---
 
@@ -41,6 +50,7 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
   * Note ID (UUID)
   * Entity ID (linked object)
   * Author ID
+  * Author Role (Creator / Talent / Sponsor)
   * Created timestamp
 
 * Notes created are **visible only to the Sponsor and their members**.
@@ -57,6 +67,7 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 * Each note displays:
 
   * Author’s name/avatar
+  * Author’s role (Creator, Talent, Sponsor)
   * Creation timestamp
   * Text content
   * Actions: Pin, Copy Link, Delete, Reply
@@ -129,6 +140,7 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 * Replies display:
 
   * Author’s name/avatar
+  * Author’s role (Creator, Talent, Sponsor)
   * Creation timestamp
   * Text content
   * Actions: Copy Link, Delete
@@ -153,6 +165,7 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 **I want to** create, view, pin, copy, delete, and reply to notes attached to entities,
 **So that** I can store contextual information, highlight important notes, share them internally, and remove outdated information efficiently.
 **Notes and replies should remain visible only to my team and not to contributors (talents).**
+**Each note, reply, or comment should display the author’s role (Creator, Talent, Sponsor).**
 
 ---
 
@@ -164,7 +177,7 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 * **Given** a Sponsor is viewing an entity
 * **When** the Sponsor enters text and saves a new note
 * **Then** the note is displayed immediately under the entity for Sponsor and their members
-* **And** the note shows author and timestamp
+* **And** the note shows author, timestamp, and role (Creator / Talent / Sponsor)
 * **And** the note is **not visible to contributors (talents)**
 
 </details>
@@ -176,7 +189,7 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 * **When** the notes are displayed
 * **Then** all notes appear in chronological order for Sponsor and their members
 * **And** pinned notes are displayed at the top
-* **And** each note shows author, timestamp, content, and actions (Pin, Copy Link, Delete, Reply)
+* **And** each note shows author, role, timestamp, content, and actions (Pin, Copy Link, Delete, Reply)
 * **And** contributors (talents) cannot see any notes or replies
 
 </details>
@@ -229,7 +242,6 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 
 * **Then** the action is **blocked**
 
-
 </details>
 
 <details>
@@ -249,7 +261,6 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 
 * **Then** the action is **blocked**
 
-
 </details>
 
 <details>
@@ -257,7 +268,7 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 
 * **Given** a Sponsor is viewing a note
 * **When** the Sponsor adds a reply
-* **Then** the reply is displayed nested under the parent note with author and timestamp
+* **Then** the reply is displayed nested under the parent note with author, role, and timestamp
 * **And** multiple replies appear in chronological order
 * **And** only the reply author can delete the reply
 
@@ -272,6 +283,10 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 * **Auditability:** Track all note actions (create, delete, pin, reply).
 * **Usability:** Provide clear error handling (e.g., failed to save note/reply).
 * **Visibility:** Notes and replies must **never be visible to contributors (talents)**.
+* **Role Mapping:** Always display the correct role (Creator / Talent / Sponsor) for every note, reply, and comment.
 
 ---
 
+✅ Now the document includes **role-based authoring logic** and ensures the **UI displays roles correctly**.
+
+Do you want me to also **add sample UI mockup annotations** (like "badge: Sponsor", "badge: Creator") for Wiki clarity?
