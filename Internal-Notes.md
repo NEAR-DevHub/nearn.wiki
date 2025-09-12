@@ -1,8 +1,6 @@
-Perfect! I’ll update your **Notes Feature documentation** to include the **Reply functionality**, making sure it’s GitHub Wiki-ready, fully integrated, and consistent with the existing structure. Here’s the updated version:
-
 ---
 
-# 📄 Notes Feature
+# 📄 Internal Notes
 
 ## 1. Overview
 
