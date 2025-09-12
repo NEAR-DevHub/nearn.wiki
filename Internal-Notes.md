@@ -1,5 +1,8 @@
+Perfect! I’ll update your **Notes Feature documentation** to include the **Reply functionality**, making sure it’s GitHub Wiki-ready, fully integrated, and consistent with the existing structure. Here’s the updated version:
 
-# 📄 Internal Notes
+---
+
+# 📄 Notes Feature
 
 ## 1. Overview
 
@@ -12,17 +15,18 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 * Pin
 * Copy Link
 * Delete
+* Reply
 
-**Visibility:** Notes are visible **only to the Sponsor and members of the Sponsor’s team**. Contributors (talents) **cannot see these notes**.
+**Visibility:** Notes and replies are visible **only to the Sponsor and members of the Sponsor’s team**. Contributors (talents) **cannot see these notes or replies**.
 
 ---
 
 ## 2. Objectives
 
 * Provide a lightweight mechanism for **Sponsors** to attach textual context to entities.
-* Support collaboration by allowing Sponsor team members to view and interact with Notes.
-* Ensure Notes remain **non-intrusive**, contextual, and traceable.
-* Enable auditability (who created/deleted a note and when).
+* Support collaboration by allowing Sponsor team members to view and interact with Notes and Replies.
+* Ensure Notes and Replies remain **non-intrusive**, contextual, and traceable.
+* Enable auditability (who created/deleted/pinned/replied).
 
 ---
 
@@ -58,8 +62,9 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
   * Author’s name/avatar
   * Creation timestamp
   * Text content
+  * Actions: Pin, Copy Link, Delete, Reply
 
-* Notes are **not visible to contributors (talents)**.
+* Notes and replies are **not visible to contributors (talents)**.
 
 </details>
 
@@ -69,7 +74,7 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 * A note can be pinned for quick access.
 * Multiple notes can be pinned and displayed in the order they were pinned.
 * Pinned notes are always shown above unpinned notes.
-* Visibility rule: **only Sponsor and their members can see pinned notes**.
+* Visibility: **only Sponsor and their members can see pinned notes**.
 
 </details>
 
@@ -94,7 +99,29 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
   * Be **hard deleted** (removed completely), or
   * Be **soft deleted** (kept in DB with `deleted_at` timestamp).
 
-* Visibility rule: **deleted notes are removed from all Sponsor member views**.
+* Deleted notes and replies are removed from all Sponsor member views.
+
+</details>
+
+<details>
+<summary><strong>3.6 Reply to Note</strong></summary>
+
+* Sponsors can reply to any note.
+
+* Replies display:
+
+  * Author’s name/avatar
+  * Creation timestamp
+  * Text content
+  * Actions: Copy Link, Delete
+
+* Multiple replies appear **nested/indented** under the parent note in chronological order.
+
+* Only the **reply author** or Admin can delete a reply.
+
+* Replies are **visible only to Sponsor and their members**.
+
+* Copy link for a reply points directly to the reply itself.
 
 </details>
 
@@ -102,12 +129,12 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 
 ## 4. User Story
 
-**Title:** Sponsor can manage notes on entities
+**Title:** Sponsor can manage notes and replies on entities
 
 **As a** Sponsor,
-**I want to** create, view, pin, copy, and delete notes attached to entities,
-**So that** I can store contextual information, highlight important notes, share them easily, and remove outdated information efficiently.
-**Notes should remain visible only to my team and not to contributors (talents).**
+**I want to** create, view, pin, copy, delete, and reply to notes attached to entities,
+**So that** I can store contextual information, highlight important notes, share them internally, and remove outdated information efficiently.
+**Notes and replies should remain visible only to my team and not to contributors (talents).**
 
 ---
 
@@ -131,8 +158,8 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 * **When** the notes are displayed
 * **Then** all notes appear in chronological order for Sponsor and their members
 * **And** pinned notes are displayed at the top
-* **And** each note shows author, timestamp, and content
-* **And** contributors (talents) cannot see any notes
+* **And** each note shows author, timestamp, content, and actions (Pin, Copy Link, Delete, Reply)
+* **And** contributors (talents) cannot see any notes or replies
 
 </details>
 
@@ -148,25 +175,40 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 </details>
 
 <details>
-<summary><strong>AC-4: Copy Link to Note</strong></summary>
+<summary><strong>AC-4: Copy Link to Note/Reply</strong></summary>
 
-* **Given** a Sponsor is viewing a note
+* **Given** a Sponsor is viewing a note or reply
 * **When** the Sponsor clicks “Copy Link”
-* **Then** the note’s unique URL is copied to the clipboard
-* **And** pasting the URL opens the correct note **only for Sponsor members**
+* **Then** the note’s or reply’s unique URL is copied to the clipboard
+* **And** pasting the URL opens the correct note or reply **only for Sponsor members**
 
 </details>
 
 <details>
-<summary><strong>AC-5: Delete Note</strong></summary>
+<summary><strong>AC-5: Delete Note/Reply</strong></summary>
 
-* **Given** a Sponsor is viewing their own note
+* **Given** a Sponsor is viewing their own note or reply
 
-* **When** the Sponsor deletes the note
+* **When** the Sponsor deletes it
 
-* **Then** the note is removed from the UI for all Sponsor members
+* **Then** the note or reply is removed from the UI for all Sponsor members
 
-* **And** if soft delete is enabled, the note is stored with a `deleted_at` timestamp
+* **And** if soft delete is enabled, it is stored with a `deleted_at` timestamp
+
+* **Given** an Admin deletes any note or reply
+
+* **Then** it is removed from the UI regardless of author
+
+</details>
+
+<details>
+<summary><strong>AC-6: Reply to Note</strong></summary>
+
+* **Given** a Sponsor is viewing a note
+* **When** the Sponsor adds a reply
+* **Then** the reply is displayed nested under the parent note with author and timestamp
+* **And** multiple replies appear in chronological order
+* **And** only the reply author or Admin can delete the reply
 
 </details>
 
@@ -174,11 +216,11 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 
 ## 6. Non-Functional Requirements
 
-* **Performance:** Notes loading must not delay entity view (<300ms for 10 notes).
-* **Security:** Only authorized Sponsors and their members can access entity-related notes.
-* **Auditability:** Track all note actions (create, delete, pin).
-* **Usability:** Provide clear error handling (e.g., failed to save note).
-* **Visibility:** Notes must **never be visible to contributors (talents)**.
+* **Performance:** Notes and replies loading must not delay entity view (<300ms for 10 notes/replies).
+* **Security:** Only authorized Sponsors and their members can access notes and replies.
+* **Auditability:** Track all note actions (create, delete, pin, reply).
+* **Usability:** Provide clear error handling (e.g., failed to save note/reply).
+* **Visibility:** Notes and replies must **never be visible to contributors (talents)**.
 
 ---
 
