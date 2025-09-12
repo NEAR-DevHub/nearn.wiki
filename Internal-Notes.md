@@ -287,6 +287,3 @@ When a note, reply, or comment is created, the system assigns the following role
 
 ---
 
-✅ Now the document includes **role-based authoring logic** and ensures the **UI displays roles correctly**.
-
-Do you want me to also **add sample UI mockup annotations** (like "badge: Sponsor", "badge: Creator") for Wiki clarity?
