@@ -1,4 +1,3 @@
----
 
 # 📄 Internal Notes
 
@@ -86,9 +85,18 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 </details>
 
 <details>
-<summary><strong>3.5 Delete Note</strong></summary>
+<summary><strong>3.5 Copy Link to Reply</strong></summary>
 
-* Sponsors can delete their own notes.
+* Each reply has a unique, shareable URL.
+* Clicking “Copy Link” on a reply copies the direct URL to clipboard.
+* Only **authorized Sponsor members** can access the link.
+
+</details>
+
+<details>
+<summary><strong>3.6 Delete Note</strong></summary>
+
+* Sponsors can delete **only their own notes**.
 
 * Admins can delete any note.
 
@@ -97,12 +105,24 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
   * Be **hard deleted** (removed completely), or
   * Be **soft deleted** (kept in DB with `deleted_at` timestamp).
 
-* Deleted notes and replies are removed from all Sponsor member views.
+* Deleted notes are removed from all Sponsor member views.
+
+* Sponsors **cannot delete notes authored by other Sponsors**.
 
 </details>
 
 <details>
-<summary><strong>3.6 Reply to Note</strong></summary>
+<summary><strong>3.7 Delete Reply</strong></summary>
+
+* Sponsors can delete **only their own replies**.
+* Admins can delete any reply.
+* Deleted replies are removed from all Sponsor member views.
+* Sponsors **cannot delete replies authored by other Sponsors**.
+
+</details>
+
+<details>
+<summary><strong>3.8 Reply to Note</strong></summary>
 
 * Sponsors can reply to any note.
 
@@ -173,34 +193,73 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 </details>
 
 <details>
-<summary><strong>AC-4: Copy Link to Note/Reply</strong></summary>
+<summary><strong>AC-4: Copy Note Link</strong></summary>
 
-* **Given** a Sponsor is viewing a note or reply
-* **When** the Sponsor clicks “Copy Link”
-* **Then** the note’s or reply’s unique URL is copied to the clipboard
-* **And** pasting the URL opens the correct note or reply **only for Sponsor members**
+* **Given** a Sponsor is viewing a note
+* **When** the Sponsor clicks “Copy Link” on a note
+* **Then** the note’s unique URL is copied to the clipboard
+* **And** pasting the URL opens the correct note **only for Sponsor members**
 
 </details>
 
 <details>
-<summary><strong>AC-5: Delete Note/Reply</strong></summary>
+<summary><strong>AC-5: Copy Reply Link</strong></summary>
 
-* **Given** a Sponsor is viewing their own note or reply
+* **Given** a Sponsor is viewing a reply
+* **When** the Sponsor clicks “Copy Link” on a reply
+* **Then** the reply’s unique URL is copied to the clipboard
+* **And** pasting the URL opens the correct reply **only for Sponsor members**
+
+</details>
+
+<details>
+<summary><strong>AC-6: Delete Note</strong></summary>
+
+* **Given** a Sponsor is viewing their own note
 
 * **When** the Sponsor deletes it
 
-* **Then** the note or reply is removed from the UI for all Sponsor members
+* **Then** the note is removed from the UI for all Sponsor members
 
 * **And** if soft delete is enabled, it is stored with a `deleted_at` timestamp
 
-* **Given** an Admin deletes any note or reply
+* **Given** a Sponsor is viewing a note authored by another Sponsor
+
+* **When** they attempt to delete it
+
+* **Then** the action is **blocked**
+
+* **Given** an Admin deletes any note
 
 * **Then** it is removed from the UI regardless of author
 
 </details>
 
 <details>
-<summary><strong>AC-6: Reply to Note</strong></summary>
+<summary><strong>AC-7: Delete Reply</strong></summary>
+
+* **Given** a Sponsor is viewing their own reply
+
+* **When** they delete it
+
+* **Then** the reply is removed from the UI for all Sponsor members
+
+* **And** if soft delete is enabled, it is stored with a `deleted_at` timestamp
+
+* **Given** a Sponsor is viewing a reply authored by another Sponsor
+
+* **When** they attempt to delete it
+
+* **Then** the action is **blocked**
+
+* **Given** an Admin deletes any reply
+
+* **Then** it is removed from the UI regardless of author
+
+</details>
+
+<details>
+<summary><strong>AC-8: Reply to Note</strong></summary>
 
 * **Given** a Sponsor is viewing a note
 * **When** the Sponsor adds a reply
@@ -222,3 +281,11 @@ The **Notes** feature allows **Sponsors** to create, manage, and reference short
 
 ---
 
+This version now:
+
+* **Separates Copy Note vs Copy Reply ACs**
+* **Separates Delete Note vs Delete Reply ACs**
+* Explicitly states **Sponsors cannot delete notes/replies authored by other Sponsors**
+* Maintains full **GitHub Wiki-friendly formatting**
+
+---
