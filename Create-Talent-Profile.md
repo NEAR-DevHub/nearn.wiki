@@ -101,6 +101,7 @@ Socials | Mandatory – at least one valid social link
 <hr>
 <h3>Skills</h3>
 [Skills Reference](https://github.com/NEAR-DevHub/nearn/wiki/Skills-List)
+[Skills Reference](https://github.com/NEAR-DevHub/nearn/wiki/Skills-List)
 <ul>
 <li>
 <p><strong>Given</strong> the Talent selects at least one skill,<br>
