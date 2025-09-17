@@ -100,6 +100,7 @@ Socials | Mandatory – at least one valid social link
 </ul>
 <hr>
 <h3>Skills</h3>
+[Skills Reference](Skills)
 <ul>
 <li>
 <p><strong>Given</strong> the Talent selects at least one skill,<br>
