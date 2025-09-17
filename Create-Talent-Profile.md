@@ -77,6 +77,8 @@
   **When** they try to save
   **Then** the system prevents saving and shows a validation message
 
+> Reference: [[List of countries](https://github.com/NEAR-DevHub/nearn/wiki/Location-List)]
+
 ---
 
 ### 5️⃣ NEAR Wallet Address
