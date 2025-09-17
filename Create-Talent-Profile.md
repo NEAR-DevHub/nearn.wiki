@@ -107,7 +107,7 @@
   **When** they try to save
   **Then** the system prevents saving and shows a validation message
 
-> Reference: [[Skills List](https://github.com/NEAR-DevHub/nearn/wiki/Skills-List)](https://github.com/NEAR-DevHub/nearn/wiki/Skills-List)
+> Reference: [[Skills List](https://github.com/NEAR-DevHub/nearn/wiki/Skills-List)]
 
 ---
 
@@ -125,6 +125,7 @@
   **When** they try to save
   **Then** the system prevents saving and requires at least one link
 
+> Reference: [[Socials](https://github.com/NEAR-DevHub/nearn/wiki/Socials)]
 ---
 
 ### 8️⃣ ✅ Create Profile (Final Completion)
