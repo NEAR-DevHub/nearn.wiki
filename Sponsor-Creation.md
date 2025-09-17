@@ -146,6 +146,7 @@
   **When** he tries to save,
   **Then** the system prevents saving and shows a validation message.
 
+> Reference: [[Industry](https://github.com/NEAR-DevHub/nearn/wiki/Industry-List)]
 ---
 
 ### About Entity – Short Bio
