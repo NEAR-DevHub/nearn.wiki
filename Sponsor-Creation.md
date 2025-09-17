@@ -178,7 +178,7 @@
   **When** he saves the profile,
   **Then** the system still allows profile creation successfully.
 
-> Reference: [[List of countries](https://github.com/NEAR-DevHub/nearn/wiki/Socials)]
+> Reference: [[Socials](https://github.com/NEAR-DevHub/nearn/wiki/Socials)]
 
 ---
 
