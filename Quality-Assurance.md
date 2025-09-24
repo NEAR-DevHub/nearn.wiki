@@ -2,6 +2,10 @@
 
 ***
 
+[Test Strategy](https://github.com/NEAR-DevHub/nearn/wiki/Test-Strategy)
+
+***
+
 [Testing Process](https://github.com/NEAR-DevHub/nearn/wiki/Testing-&-Release-Process)
 
 ***
