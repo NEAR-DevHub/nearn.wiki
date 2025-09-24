@@ -2,6 +2,7 @@
 ---
 
 📄 **Notification Settings – Talent Alerts**
+
 **Event:** Listing Related Notifications
 
 🎯 **User Story**
