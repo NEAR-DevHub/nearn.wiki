@@ -14,6 +14,10 @@
 
 1. A Talent submits work to a listing (bounty / project / sponsorship).
 2. The Sponsor or system updates the **status** of the submission [Submission Statuses](https://github.com/NEAR-DevHub/nearn/wiki/Submission-Statuses).
+Only for Announce Winner events:
+* Approved
+* Rejected
+* Paid
 3. The system checks Talent’s notification settings for *My submission statuses*:
 
    * **Email = true** → system sends an email notification describing the status.
