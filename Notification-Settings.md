@@ -26,8 +26,8 @@
 | My submission statuses           | Email / In-App | [View Doc](link-to-submission-statuses-doc)    |
 | Deadline related reminders       | Email / In-App | [View Doc](link-to-deadline-reminders-doc)     |
 | Listing related notifications    | Email / In-App | [View Doc](link-to-listing-related-doc)        |
-| New listings added for my skills | Email / In-App | [View Doc](link-to-new-listings-doc)           |
-| Weekly roundup of new listings   | Email / In-App | [View Doc](link-to-weekly-roundup-doc)         |
+| New listings added for my skills | Email only | [View Doc](link-to-new-listings-doc)           |
+| Weekly roundup of new listings   | Email only | [View Doc](link-to-weekly-roundup-doc)         |
 | New comments on my Proof of Work | Email / In-App | [View Doc](link-to-pow-comments-doc)           |
 | Scout invitation                 | Email / In-App | [View Doc](link-to-scout-invitation-doc)       |
 
