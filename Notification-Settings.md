@@ -1,8 +1,5 @@
 ---
 
-# Notification Settings
----
-
 ## SPONSOR ALERTS
 
 **Listings** – Notifications related to listings you manage:
@@ -51,6 +48,5 @@
 ## Update Preferences
 
 * Users can configure notification preferences for each category above.
-* [View full update preferences guide](link-to-update-preferences-doc)
 
 ---
