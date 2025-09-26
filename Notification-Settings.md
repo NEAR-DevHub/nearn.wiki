@@ -22,14 +22,14 @@
 
 | Notification                     | Channels       | Details                                        |
 | -------------------------------- | -------------- | ---------------------------------------------- |
-| New comments on my submission    | Email / In-App | [View Doc](link-to-comments-on-submission-doc) |
-| My submission statuses           | Email / In-App | [View Doc](link-to-submission-statuses-doc)    |
-| Deadline related reminders       | Email / In-App | [View Doc](link-to-deadline-reminders-doc)     |
-| Listing related notifications    | Email / In-App | [View Doc](link-to-listing-related-doc)        |
-| New listings added for my skills | Email only | [View Doc](link-to-new-listings-doc)           |
-| Weekly roundup of new listings   | Email only | [View Doc](link-to-weekly-roundup-doc)         |
-| New comments on my Proof of Work | Email / In-App | [View Doc](link-to-pow-comments-doc)           |
-| Scout invitation                 | Email / In-App | [View Doc](link-to-scout-invitation-doc)       |
+| New comments on my submission    | Email / In-App | [View Doc](https://github.com/NEAR-DevHub/nearn/wiki/Notification-Settings-%E2%80%90-Talent-Alerts-%E2%80%90-New-comments-on-my-submission) |
+| My submission statuses           | Email / In-App | [View Doc](https://github.com/NEAR-DevHub/nearn/wiki/Notification-Settings-%E2%80%90-Talent-Alerts-%E2%80%90-My-submission-statuses)    |
+| Deadline related reminders       | Email / In-App | [View Doc](https://github.com/NEAR-DevHub/nearn/wiki/Notification-Settings-%E2%80%90-Talent-Alerts-%E2%80%90-Deadline-related-reminders)     |
+| Listing related notifications    | Email / In-App | [View Doc](https://github.com/NEAR-DevHub/nearn/wiki/Notification-Settings-%E2%80%90-Talent-Alerts-%E2%80%90-Listing-Related-Notifications)        |
+| New listings added for my skills | Email only | [View Doc](https://github.com/NEAR-DevHub/nearn/wiki/Notification-Settings-%E2%80%90-Talent-Alerts-%E2%80%90-New-Listing-Added-for-My-Skills)           |
+| Weekly roundup of new listings   | Email only | [View Doc](https://github.com/NEAR-DevHub/nearn/wiki/Notification-Settings-%E2%80%90-Talent-Alerts-%E2%80%90-Weekly-roundup-of-new-listings)         |
+| New comments on my Proof of Work | Email / In-App | [View Doc](https://github.com/NEAR-DevHub/nearn/wiki/Notification-Settings-%E2%80%90-Talent-Alerts-%E2%80%90-New-comments-on-my-Proof-of-Work)           |
+| Scout invitation                 | Email / In-App | [View Doc](https://github.com/NEAR-DevHub/nearn/wiki/Notification-Settings-%E2%80%90-Talent-Alerts-%E2%80%90-Scout-invitation)       |
 
 ---
 
@@ -39,9 +39,9 @@
 
 | Notification                     | Channels       | Details                                 |
 | -------------------------------- | -------------- | --------------------------------------- |
-| Comment replies, pinned and tags | Email / In-App | [View Doc](link-to-comment-replies-doc) |
-| Likes                            | Email / In-App | [View Doc](link-to-likes-doc)           |
-| Product updates and newsletters  | Email only     | [View Doc](link-to-product-updates-doc) |
+| Comment replies, pinned and tags | Email / In-App | [View Doc](https://github.com/NEAR-DevHub/nearn/wiki/Notification-Settings-%E2%80%90-General-Alerts-%E2%80%90-Comment-replies,-pinned-and-tags) |
+| Likes                            | Email / In-App | [View Doc](https://github.com/NEAR-DevHub/nearn/wiki/Notification-Settings-%E2%80%90-General-Alerts-%E2%80%90-Likes)           |
+| Product updates and newsletters  | Email only     | [View Doc](https://github.com/NEAR-DevHub/nearn/wiki/Notification-Settings-%E2%80%90-General-Alerts-%E2%80%90-Product-Updates-&-Newsletters) |
 
 ---
 
