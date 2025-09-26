@@ -49,4 +49,6 @@
 
 * Users can configure notification preferences for each category above.
 
+[Notification CronJobs Schedule](https://github.com/NEAR-DevHub/nearn/wiki/Notification-CronJobs)
+
 ---
