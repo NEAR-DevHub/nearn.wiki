@@ -9,7 +9,7 @@ Enable **Sponsors** (projects, DAOs, startups) to publish opportunities — such
 1. **Access Sponsor Dashboard** – Sponsor logs in and selects the entity profile under which to create the listing.
 2. **Initiate Listing** – Choose opportunity type:
 
-   * **Bounty** – Small, fixed-scope task. May have **one or multiple winners**.
+   * [Bounty](https://github.com/NEAR-DevHub/nearn/wiki/Create-Bounty) – Small, fixed-scope task. May have **one or multiple winners**.
    * **Project** – Larger deliverable requiring defined milestones. Always has **only one winner**.
    * **Sponsorship** – Funding multiple contributors for longer-term support. Contributors **submit quotes** to request sponsorship.
 3. **Fill Opportunity Details**:
