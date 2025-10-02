@@ -11,7 +11,7 @@ Enable **Sponsors** (projects, DAOs, startups) to publish opportunities — such
 
    * [Bounty](https://github.com/NEAR-DevHub/nearn/wiki/Create-Bounty) – Small, fixed-scope task. May have **one or multiple winners**.
    * [Project](https://github.com/NEAR-DevHub/nearn/wiki/Create-Project) – Larger deliverable requiring defined milestones. Always has **only one winner**.
-   * **Sponsorship** – Funding multiple contributors for longer-term support. Contributors **submit quotes** to request sponsorship.
+   * [Sponsorship](https://github.com/NEAR-DevHub/nearn/wiki/Create-Sponsorship) – Funding multiple contributors for longer-term support. Contributors **submit quotes** to request sponsorship.
 3. **Fill Opportunity Details**:
 
    * **Title** – Concise description of the opportunity.
