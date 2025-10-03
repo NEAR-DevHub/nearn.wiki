@@ -11,7 +11,7 @@ Some notifications are **not sent immediately** after the triggering event. Inst
 | **Every 5 minutes**            | `DEADLINE_ENDED`                   | Sent shortly after a deadline ends.                            |
 | **Every Thursday at 12:00 PM** | `WEEKLY_ROUNDUP`                   | Weekly summary of relevant updates.                            |
 | **Every 5 minutes**            | `TREASURY_PROPOSAL_STATUS_CHANGED` | Status updates for treasury proposals.                         |
-| **Daily at 3:00 PM UTC-0**     | `NEW_LISTING_FOR_SKILLS`           | Sends a daily digest of new listings matching user skills. Picks a random listing created in the last 7 days that hasn’t been emailed yet. Only listings with variable compensation or ≥ 1000 USD are eligible. Currently active on staging for manual testing via a webhook. |
+| **Daily at 3:00 PM UTC-0**     | `NEW_LISTING_FOR_SKILLS`           | Sends a daily digest of new listings matching user skills. Picks a random listing created in the last 7 days that hasn’t been emailed yet. Only listings with variable compensation or ≥ 1000 USD are eligible.|
 
 ---
 
