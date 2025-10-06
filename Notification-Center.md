@@ -107,7 +107,7 @@ Users can filter notifications by account type (**Talent** or **Sponsor**) and m
 * Hover highlights a notification item.  
 * **Read** notifications show **without** a red “dot” indicator.  
 * **Unread** notifications display a **red dot** indicator.
-[Notification Settings](https://github.com/NEAR-DevHub/nearn/wiki/Notification-Settings)
+* [Notification Settings](https://github.com/NEAR-DevHub/nearn/wiki/Notification-Settings)
 
 ---
 
