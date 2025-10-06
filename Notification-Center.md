@@ -1,11 +1,16 @@
+Perfect — here’s your document rewritten in **clean GitHub Wiki Markdown style**, optimized for readability and navigation inside your NEARN Wiki.
+It keeps the structure professional and standardized for other NEARN documentation pages.
+
+You can paste it **directly into a new Wiki page** (e.g., `/wiki/Notification-Center`) on GitHub:
+
 ---
 
-# 🧭 **Feature: Notification Center**
+# 🧭 Feature: Notification Center
 
-### **Feature Overview**
+## **Overview**
 
-The Notification Center allows users to view, filter, and manage all system notifications in one place.
-Users can filter notifications by account type (Talent or Sponsor) and manage them through Read/Unread states.
+The **Notification Center** allows users to view, filter, and manage all system notifications in one place.
+Users can filter notifications by account type (**Talent** or **Sponsor**) and manage them through **Read / Unread** states.
 
 ---
 
@@ -23,7 +28,7 @@ Users can filter notifications by account type (Talent or Sponsor) and manage th
 
 **Given** a user is logged into the platform,
 **When** a new notification is received,
-**Then** the **bell icon** displays a counter with the number of **unread notifications**.
+**Then** the **bell icon** displays a counter showing the number of **unread notifications**.
 
 **And** when all notifications are marked as read,
 **Then** the counter should disappear or reset to zero.
@@ -36,26 +41,27 @@ Users can filter notifications by account type (Talent or Sponsor) and manage th
 **When** the panel is displayed,
 **Then** two tabs are visible:
 
-* **Unread** — showing all new/unread notifications.
-* **Read** — showing all previously read notifications.
+* **Unread** — shows all new or unread notifications.
+* **Read** — shows all previously read notifications.
 
 ---
 
 ### **3. Mark Single Notification as Read**
 
-**Given** the user has one or more notifications in the “Unread” tab,
+**Given** the user has one or more notifications in the **Unread** tab,
 **When** the user clicks **“Mark as Read”** for a specific notification,
-**Then** that notification moves to the **“Read”** tab,
-**And** the unread counter decreases by 1.
+**Then** that notification moves to the **Read** tab,
+**And** the unread counter decreases by one.
 
 ---
 
 ### **4. Mark All as Read**
 
-**Given** there are one or more notifications in the “Unread” tab,
-**When** the user clicks the **“Mark all as read”** icon/button,
-**Then** all notifications move to the **“Read”** tab,
+**Given** there are one or more notifications in the **Unread** tab,
+**When** the user clicks the **“Mark all as read”** icon or button,
+**Then** all notifications move to the **Read** tab,
 **And** the bell icon counter resets to zero.
+**And** the "You are all caught up" message displays.
 
 ---
 
@@ -66,7 +72,7 @@ Users can filter notifications by account type (Talent or Sponsor) and manage th
 **Then** the user sees the following filter options:
 
 * Talent Account
-* Sponsor Accounts → Each sponsor account listed (e.g., Sponsor#1, Sponsor#2)
+* Sponsor Accounts → Each sponsor account listed (e.g., *Sponsor#1*, *Sponsor#2*)
 
 **And When** the user checks or unchecks an account,
 **Then** only notifications belonging to the selected accounts are displayed in the list.
@@ -88,14 +94,15 @@ Users can filter notifications by account type (Talent or Sponsor) and manage th
 
 ### **7. Notification Content Display**
 
-**Given** a notification exists (e.g., “[Contributor_Name] updated submission in NEARN 29 Sept for #130”),
+**Given** a notification exists (e.g.,
+`[Contributor_Name] updated submission in NEARN 29 Sept for #130`),
 **When** the Notification Center is opened,
 **Then** each notification should display:
 
-* **User avatar or icon**
-* **Notification message text**
-* **Project or context reference**
-* **Timestamp** (e.g., “1s ago”)
+* User avatar or icon
+* Notification message text
+* Project or context reference
+* Timestamp (e.g., *“1s ago”*)
 
 ---
 
@@ -105,23 +112,23 @@ Users can filter notifications by account type (Talent or Sponsor) and manage th
 **Then** the Notification Center maintains consistent UI behavior:
 
 * Hover highlights a notification item.
-* Read notifications show without a red “dot” indicator.
-* Unread notifications display a red “dot” indicator.
+* **Read** notifications show **without** a red “dot” indicator.
+* **Unread** notifications display a **red dot** indicator.
 
 ---
 
 ## **Non-Functional Requirements**
 
 * **Performance:** Notifications should load within 2 seconds.
-* **Data integrity:** Changes in read/unread state should persist on refresh.
-* **Cross-role visibility:** Access must respect user permissions (Sponsor/Talent).
+* **Data Integrity:** Read/unread states should persist after page refresh.
+* **Access Control:** User permissions (Sponsor/Talent) determine visible notifications.
 
 ---
 
 ## **Additional Notes**
 
-* The counter syncs in real-time (via WebSocket or polling).
+* The counter updates in real time (via **WebSocket** or **polling**).
 * Filters persist within the current session (optional enhancement).
-* The notification text should be clickable (optional, to navigate to related activity).
+* Notification text may be clickable (optional link to related activity).
 
 ---
