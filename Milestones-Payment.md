@@ -6,7 +6,7 @@
 
 ### **Purpose**
 
-Introduce a structured **split payment (milestone-based)** system for Sponsors managing long-term or staged collaborations within NEARN Listings (Bounty, Project, Sponsorship).
+Introduce a structured **split payment (milestone-based)** system for Sponsors managing long-term or staged collaborations within NEARN Listings (Project, Sponsorship).
 This feature enables Sponsors to divide the total listing budget into smaller, trackable payments tied to specific deliverables or time periods (weeks, months, or custom milestones).
 
 ### **Problem Statement**
@@ -32,7 +32,7 @@ To provide an integrated milestone management system that allows Sponsors to:
 
 ### **In Scope**
 
-* Listings: **Bounty**, **Project**, and **Sponsorship**.
+* Listings: **Project**, and **Sponsorship**.
 * Roles involved:
 
   * **Sponsor** — manages listings, defines milestones, and processes payments.
@@ -54,7 +54,7 @@ To provide an integrated milestone management system that allows Sponsors to:
 ## 📖 Main User Story
 
 > **As a Sponsor**,
-> I want to divide the total payment for a Listing (Bounty, Project, or Sponsorship) into multiple milestones with specific deadlines and amounts,
+> I want to divide the total payment for a Listing (Project and Sponsorship) into multiple milestones with specific deadlines and amounts,
 > so that I can manage payments progressively as the Talent completes stages of work, ensuring better control, transparency, and financial tracking.
 
 ---
