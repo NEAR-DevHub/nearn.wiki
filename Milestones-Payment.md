@@ -2,6 +2,8 @@
 
 # 💰 Feature: Milestones Payment
 
+## [Design](https://www.figma.com/design/43RN2Z3rawGSh2QVS0e02Q/Nearn?node-id=2452-4737&p=f&t=4S7ooiLzWjGMxscZ-0)
+
 ## 🧭 Overview
 
 ### **Purpose**
