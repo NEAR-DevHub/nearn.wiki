@@ -4,6 +4,7 @@
 
 The **Notification Center** allows users to view, filter, and manage all system notifications in one place.
 Users can filter notifications by account type (**Talent** or **Sponsor**) and manage them through **Read / Unread** states.
+All Notification noticed [here](https://voracious-calendula-cb6.notion.site/Notifications-257308aff65f80dead30d0a9cfd08c7c)
 
 ---
 
