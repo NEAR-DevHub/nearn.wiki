@@ -2,158 +2,137 @@
 
 # 🧾 **Software Requirements Document (SRD)**
 
-### Feature: **God Mode (Super Admin Functionality)**
+### Feature: **Platform Admin (GOD Mode)**
 
-**Version:** 1.0
-**Date:** October 17, 2025
-**Environment:** Staging (Testing only)
+**Environment:** Staging + Production
 
 ---
 
 ## 1. **Purpose**
 
-The purpose of this document is to define requirements for the **God Mode (Super Admin)** feature within the **NEARN platform**.
-This role provides extended administrative visibility and control to designated test users (Sponsors) on the **staging environment** only.
-Its primary objective is to enable QA, Developers, and Admins to fully inspect, debug, and manage platform data and user dashboards for testing and verification purposes.
+Enable the **Platform Admin (GOD)** role to provide full visibility and management capabilities across Sponsor Dashboards and Listings.
+
+Originally created for staging QA/debugging, it now also supports **operational assistance in production**, allowing Admins to help Sponsors troubleshoot or manage Listings/Submissions when requested.
 
 ---
 
 ## 2. **Scope**
 
-**In Scope:**
+**In Scope**
 
-* Implementation of a **special role ("GOD")** that provides unrestricted access across the platform.
-* The **role assignment is manual**, performed directly in the database (`User` table → `role` = `GOD`).
-* **Visibility of all system entities** (including deleted or hidden data).
-* Ability to **view and manage all Sponsor Dashboards** on staging, regardless of ownership.
+* Role `GOD` available in both **staging and production**.
+* Platform Admin can:
 
-**Out of Scope:**
+  * View/manage all Sponsor Dashboards.
+  * View/manage Listings and Submissions across the platform.
+* All GOD actions must be logged and auditable.
 
-* Any deployment of this role or functionality to **production environment**.
-* Any modifications to access control mechanisms beyond staging.
-* UI indicators or public visibility of the “God Mode” role.
+**Out of Scope**
+
+* Public or automated assignment of GOD role.
+* Any impersonation or direct login as another user (GOD acts as “Nearn Admin” only).
 
 ---
 
 ## 3. **Stakeholders**
 
-| Role               | Responsibility                                                        |
-| ------------------ | --------------------------------------------------------------------- |
-| Product Owner      | Approves requirements and ensures alignment with project goals        |
-| Developers         | Implement backend and access-control logic for the God Mode role      |
-| QA Engineer        | Validate that all features behave as expected and isolated to staging |
-| DevOps             | Ensure role is not deployed or accessible in production               |
-| Sponsors (Testing) | Use this mode to test and review multi-user dashboards                |
+| Role               | Responsibility                                                 |
+| ------------------ | -------------------------------------------------------------- |
+| Product Owner      | Approves requirements and alignment with product goals         |
+| Developers         | Implement backend access-control and UI behaviors for GOD Mode |
+| QA Engineer        | Validate functionality and staging/production enforcement      |
+| DevOps             | Ensure GOD Mode production readiness and logging compliance    |
+| Sponsors / Clients | Receive support from GOD users when needed                     |
 
 ---
 
 ## 4. **Functional Requirements**
 
-### 4.1. **Role Assignment**
+### 4.1 Role Assignment & Access
 
-| ID   | Requirement                                                                               | Priority |
-| ---- | ----------------------------------------------------------------------------------------- | -------- |
-| FR-1 | The `GOD` role must be manually assigned in the database in the `User` table.            | High     |
-| FR-2 | Only Sponsor-type users may receive the `GOD` role in staging.                            | High     |
-| FR-3 | The system must verify and restrict `GOD` role usage to the **staging environment only**. | High     |
+| ID   | Requirement                                                                                             | Priority |
+| ---- | ------------------------------------------------------------------------------------------------------- | -------- |
+| FR-1 | The `GOD` role may be assigned manually **via the database only** in both staging and production.       | High     |
+| FR-2 | GOD role grants **Platform Admin** privileges across all Sponsor Dashboards, Listings, and Submissions. | High     |
+| FR-3 | Access control must ensure GOD actions are fully **logged and auditable** in both environments.         | High     |
+| FR-4 | Only authorized core team members may hold the GOD role.                                                | High     |
 
----
+### 4.2 Listings Visibility & Management
 
-### 4.2. **Listings and Submissions Visibility**
+| ID   | Requirement                                                                                   | Priority |
+| ---- | --------------------------------------------------------------------------------------------- | -------- |
+| FR-5 | A `GOD` user can view and manage **all Listings**, regardless of status or ownership.         | High     |
+| FR-6 | Listings with a “Deleted” status remain visible to GOD users.                                 | High     |
+| FR-7 | Deleted listings must have a prominent visual indicator (e.g., a “Deleted” tag or red label). | Medium   |
 
-| ID   | Requirement                                                                                                                                   | Priority |
-| ---- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| FR-4 | A user with the `GOD` role can view/edit/create **all Listings** regardless of status, including those marked as *Deleted*.                                                                    | High     |
-| FR-5 | A user with the `GOD` role can view/edit/create **all Submissions**.                                                 | High     |
-| FR-6 | Listings/Submissions with “Deleted” status remain visible but must have a clear visual indicator (e.g., a red label or “Deleted” tag). | Medium   |
+### 4.3 Sponsor Dashboard Access
 
----
+| ID    | Requirement                                                                                                | Priority |
+| ----- | ---------------------------------------------------------------------------------------------------------- | -------- |
+| FR-8  | A `GOD` user can open **any Sponsor Dashboard** in staging or production.                                  | High     |
+| FR-9  | A `GOD` user can perform Sponsor-level actions (create, edit, publish, delete Listings) across dashboards. | High     |
+| FR-10 | `GOD` access bypasses standard ownership and permission checks.                                            | High     |
+| FR-11 | All privileged actions must be logged for traceability.                                                    | Medium   |
 
-### 4.3. **Sponsor Dashboard Access**
+### 4.4 Audit and Logging (labels & visibility)
 
-| ID    | Requirement                                                                                                  | Priority |
-| ----- | ------------------------------------------------------------------------------------------------------------ | -------- |
-| FR-7  | A user with the `GOD` role can access **any Sponsor’s dashboard** on staging.                                | High     |
-| FR-8  | A `GOD` user can perform all Sponsor actions (create, edit, publish, delete listings) across all dashboards. | High     |
-| FR-9  | `GOD` role access must bypass standard ownership or permission checks.                                       | High     |
-| FR-10 | All such privileged actions must be logged for traceability.                                                 | Medium   |
-
----
-
-### 4.4. **Audit and Logging**
-
-| ID    | Requirement                                                                                            | Priority |
-| ----- | ------------------------------------------------------------------------------------------------------ | -------- |
-| FR-11 | All actions taken by a `GOD` role must be logged with timestamp, user ID, and affected entity ID.      | Medium   |
-| FR-12 | Log records must clearly label actions as “Platform Admin” for GOD role and as "Nearn Admin" for User role to differentiate them from standard user actions. | Medium   |
+| ID    | Requirement                                                                                                                                                                                                                                                                                                                                                                       | Priority |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| FR-12 | **Log & UI labeling behavior:** <br> • **Logs:** Actions by a `GOD` user must be recorded and labeled as **“Platform Admin”**. <br> • **Sponsor-facing UI:** Sponsors cannot see the GOD user identity; actions appear as **“Nearn Admin”** with Nearn avatar. <br> • **Admin-facing UI / Logs:** GOD users and Admins see the real user identity in audit tools and server logs. | Medium   |
 
 ---
 
 ## 5. **Non-Functional Requirements**
 
-| ID    | Requirement                 | Description                                                                                         |
-| ----- | --------------------------- | --------------------------------------------------------------------------------------------------- |
-| NFR-1 | **Environment Restriction** | Must only be available on the staging domain (`nearn-app-staging.onrender.com`).                    |
-| NFR-2 | **Security Isolation**      | Role should never exist or be executable in production codebase.                                    |
-| NFR-3 | **Performance**             | The expanded data visibility must not degrade system response time beyond acceptable limits (≤ 3s). |
-| NFR-4 | **Maintainability**         | The GOD role should be easily removable from the codebase (feature flag or environment condition).  |
+| ID    | Requirement              | Description                                                                              |
+| ----- | ------------------------ | ---------------------------------------------------------------------------------------- |
+| NFR-1 | Environment Availability | GOD Mode is available in **staging and production**.                                     |
+| NFR-2 | Production Safeguards    | All GOD actions in production must be automatically logged with timestamps and user IDs. |
+| NFR-3 | Access Governance        | Role assignment restricted to verified admin accounts; no UI self-assignment.            |
+| NFR-4 | Accountability           | Each GOD action traceable to a specific admin user ID in logs.                           |
+| NFR-5 | Transparency             | Sponsor UI shows “Nearn Admin” for GOD actions; no internal user identity is revealed.   |
+| NFR-6 | Performance              | Additional visibility must not increase page load time beyond acceptable limits (≤ 3s).  |
 
 ---
 
 ## 6. **Acceptance Criteria**
 
-| #    | Condition                                         | Expected Result                                        |
-| ---- | ------------------------------------------------- | ------------------------------------------------------ |
-| AC-1 | Assign role `GOD` to a Sponsor user in staging DB | The user gains unrestricted access across the platform |
-| AC-2 | Visit Listings page                               | User sees all statuses, including deleted              |
-| AC-3 | Visit Submissions page                            | User sees all submissions (even deleted or archived)   |
-| AC-4 | Open Sponsor Dashboard for another user           | Dashboard fully accessible and editable                |
-| AC-5 | Try in production                                 | Role ignored or blocked                                |
-| AC-6 | Perform any GOD action                            | Action is logged as “Platform Admin” for GOD User and as "Nearn Admin" for User                         |
+| #    | Condition                                  | Expected Result                                                                                       |
+| ---- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| AC-1 | GOD role assigned in staging or production | User receives Platform Admin access                                                                   |
+| AC-2 | GOD opens Sponsor Dashboard                | Can manage all Listings/Submissions as “Nearn Admin”                                                  |
+| AC-3 | GOD performs any action                    | Server logs record the action labeled **“Platform Admin”**; Sponsor-facing UI shows **“Nearn Admin”** |
+| AC-4 | GOD action reviewed in admin audit         | Shows real GOD user identity                                                                          |
+| AC-5 | Unauthorized user attempts to set GOD role | Rejected and logged as access violation                                                               |
 
 ---
 
-## 7. **UI/UX Notes**
+## 7. **UI / UX Notes**
 
-* No visual UI toggle for entering or leaving “God Mode.”
-* However, an **indicator (badge or small label)** in the title of Dashboards dropdown (e.g., “GOD MODE”) is recommended for clarity in staging.
-* Deleted listings/submissions should have a distinct **red-out background** or **status tag**.
-
----
-
-## 8. **Risks and Mitigations**
-
-| Risk                                | Impact   | Mitigation                                   |
-| ----------------------------------- | -------- | -------------------------------------------- |
-| Accidental deployment to production | Critical | Environment flag hard-coded to staging only  |
-| Unauthorized use                    | High     | Manual DB assignment by developer/admin only |
-| Data corruption due to full access  | Medium   | Logging and monitoring all GOD actions       |
+* GOD Mode is enabled via **database role assignment** — no UI toggle.
+* Dashboard dropdowns display **GOD MODE** label/title per entry for context.
+* Deleted Listings have a red “Deleted” tag or distinct style.
+* Sponsor-facing views hide GOD user identity; actor appears as **“Nearn Admin”** with custom avatar.
+* Admin-facing logs show the real GOD user identity and label actions as **“Platform Admin”**.
 
 ---
 
-## 9. **Open Questions**
+## 8. **Risks & Mitigations**
 
-1. Should the GOD role be allowed to modify deleted items (restore, edit, permanently delete)?
-2. Should we display a confirmation message before performing destructive actions?
-3. Should the GOD role be visually marked in user management tables for debugging?
+| Risk                            | Impact   | Mitigation                                                         |
+| ------------------------------- | -------- | ------------------------------------------------------------------ |
+| Accidental misuse in production | Critical | Restrict role assignment to verified admins; audit logs mandatory. |
+| Unauthorized assignment         | High     | Manual DB assignment only; access control enforced.                |
+| Data integrity errors           | Medium   | Log all actions; enable monitoring and rollback procedures.        |
 
 ---
 
-## 10. **Appendix**
+## 9. **Appendix**
 
-**Database Reference:**
+**Database Reference**
 
 ```
 Table: User  
 Column: role  
-Allowed values: ['USER', 'GOD']  
+Allowed values: ['USER', 'GOD']
 ```
-
-**Environment Check Example (pseudocode):**
-
-```js
-if (process.env.NODE_ENV === 'staging' && user.role === 'GOD') {
-  grantFullAccess();
-}
-```
-
