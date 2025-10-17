@@ -109,7 +109,7 @@ Its primary objective is to enable QA, Developers, and Admins to fully inspect, 
 | AC-3 | Visit Submissions page                            | User sees all submissions (even deleted or archived)   |
 | AC-4 | Open Sponsor Dashboard for another user           | Dashboard fully accessible and editable                |
 | AC-5 | Try in production                                 | Role ignored or blocked                                |
-| AC-6 | Perform any GOD action                            | Action is logged as “GOD MODE”                         |
+| AC-6 | Perform any GOD action                            | Action is logged as “Platform Admin” for GOD User and as "Nearn Admin" for User                         |
 
 ---
 
