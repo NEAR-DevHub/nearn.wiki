@@ -85,7 +85,7 @@ Its primary objective is to enable QA, Developers, and Admins to fully inspect, 
 | ID    | Requirement                                                                                            | Priority |
 | ----- | ------------------------------------------------------------------------------------------------------ | -------- |
 | FR-11 | All actions taken by a `GOD` role must be logged with timestamp, user ID, and affected entity ID.      | Medium   |
-| FR-12 | Log records must clearly label actions as “Platform Admin” to differentiate them from standard user actions. | Medium   |
+| FR-12 | Log records must clearly label actions as “Platform Admin” for GOD role and as "Nearn Admin" for User role to differentiate them from standard user actions. | Medium   |
 
 ---
 
