@@ -40,17 +40,20 @@ This is the core action through which Talents share deliverables, links, and sup
 
 ## **5. Submission Flow**
 
-| Step                                                                          | Description                                                                                       |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **1**                                                                         | User fills out all required and optional fields in the **Submit Bounty Modal**.                   |
-| **2**                                                                         | User clicks **Submit**.                                                                           |
-| **3**                                                                         | Frontend validates required fields (submission link required, must begin with `http` or `https`). |
-| **4**                                                                         | On validation success, frontend sends a `POST` request to:                                        |
-| **Endpoint:** `https://nearn-app-staging.onrender.com/api/submission/create/` |                                                                                                   |
-| **5**                                                                         | Example payload:                                                                                  |
+| **Step** | **Description**                                                                                                                                                                                                                                                                                                                                 |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1**    | Talent fills out all required and optional fields in the **Submit Bounty Modal**.                                                                                                                                                                                                                                                               |
+| **2**    | Talent clicks **Submit**.                                                                                                                                                                                                                                                                                                                       |
+| **3**    | Frontend validates required fields — the submission link is required and must begin with `http` or `https`.                                                                                                                                                                                                                                     |
+| **4**    | On validation success, the frontend sends a `POST` request to the backend endpoint:<br>`https://nearn-app-staging.onrender.com/api/submission/create/`                                                                                                                                                                                          |
+| **5**    | Example payload sent in the request (see below).
+| **6**    | Backend creates a new submission record and stores it in the database.                                                                                                                                                                                                                                                                          |
+| **7**    | Backend responds with **HTTP 200** confirming successful creation.                                                                                                                                                                                                                                                                              |
+| **8**    | Modal closes automatically, and a confirmation message appears: *“Submission created successfully.”*                                                                                                                                                                                                                                            |
+| **9**    | The submission becomes visible under the Bounty’s **Submissions tab** for Sponsor review.                                                                                                                                                                                                                                                       |
 
-```json
-{
+Step 5 — Example Payload
+```{
   "listingId": "72ed67d5-3a11-4219-adf7-60a3d7f12ff2",
   "link": "aaa.aaa",
   "tweet": "",
@@ -66,10 +69,6 @@ This is the core action through which Talents share deliverables, links, and sup
 }
 ```
 
-| **6** Backend creates a new submission record and stores it in the database. |
-| **7** Response: HTTP 200 with confirmation of successful creation. |
-| **8** Modal closes, and a confirmation message appears. |
-| **9** Submission becomes visible under the Bounty’s **Submissions tab** for Sponsor review. |
 
 ---
 
@@ -113,45 +112,50 @@ This is the core action through which Talents share deliverables, links, and sup
 
 ### **Scenario 1: Successful Submission Creation**
 
-**Given** the bounty is published and in “Submission Opens” status,
-**And** the Talent is logged in with a valid NEAR account,
-**When** the Talent enters a valid link in the “Link to Your Submission” field and clicks “Submit”,
-**Then** the system creates a new submission via API and displays a confirmation message,
-**And** the submission appears in the Sponsor’s dashboard.
+* **Given** the bounty is published and in “Submission Opens” status
+
+  * **And** the Talent is logged in with a valid NEAR account
+* **When** the Talent enters a valid link in the “Link to Your Submission” field and clicks “Submit”
+* **Then** the system creates a new submission via API and displays a confirmation message
+
+  * **And** the submission appears in the Sponsor’s dashboard
 
 ---
 
 ### **Scenario 2: Missing Required Link**
 
-**Given** the “Link to Your Submission” field is empty,
-**When** the Talent clicks “Submit”,
-**Then** the system prevents submission,
-**And** displays an inline validation message “Add a valid link to continue.”
+* **Given** the “Link to Your Submission” field is empty
+* **When** the Talent clicks “Submit”
+* **Then** the system prevents submission
+
+  * **And** displays an inline validation message: “Add a valid link to continue.”
 
 ---
 
 ### **Scenario 3: Invalid Tweet Link**
 
-**Given** the Talent enters a Tweet link not starting with `http` or not formatted as a valid URL,
-**When** the Talent clicks “Submit”,
-**Then** the system displays “Please enter a valid tweet link.”
-**And** the submission is not sent to the API.
+* **Given** the Talent enters a Tweet link not starting with `http` or not formatted as a valid URL
+* **When** the Talent clicks “Submit”
+* **Then** the system displays: “Please enter a valid tweet link.”
+
+  * **And** the submission is not sent to the API
 
 ---
 
 ### **Scenario 4: Submission Window Closed**
 
-**Given** the bounty status is not “Submission Opens”,
-**When** the Talent clicks “Submit Now”,
-**Then** the modal is disabled or the system displays “Submissions are currently closed for this bounty.”
+* **Given** the bounty status is not “Submission Opens”
+* **When** the Talent clicks “Submit Now”
+* **Then** the modal is disabled or the system displays: “Submissions are currently closed for this bounty.”
 
 ---
 
 ### **Scenario 5: API Failure**
 
-**Given** the Talent entered valid data,
-**When** the API request fails due to server or network issues,
-**Then** the system shows an error toast “Something went wrong. Please try again.”
-**And** no submission record is created.
+* **Given** the Talent entered valid data
+* **When** the API request fails due to server or network issues
+* **Then** the system shows an error toast: “Something went wrong. Please try again.”
+
+  * **And** no submission record is created
 
 ---
