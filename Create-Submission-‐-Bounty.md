@@ -13,7 +13,7 @@ This is the core action through which Talents share deliverables, links, and sup
 
 | Condition               | Description                                                              |
 | ----------------------- | ------------------------------------------------------------------------ |
-| **Bounty Status**       | The Bounty must be **Created** and **Published**.                        |
+| **Bounty Status**       | The Bounty must be **Created** and **Published**, or **In Progress**.                        |
 | **Submission Window**   | The Bounty must be in **Submission Opens** status.                       |
 | **User Authentication** | The Talent must be logged in with a verified NEAR account.               |
 | **Eligibility**         | The Talent must meet all listing eligibility requirements (e.g. Region). |
