@@ -13,11 +13,11 @@ This is the core action through which Talents share deliverables, links, and sup
 
 | Condition               | Description                                                              |
 | ----------------------- | ------------------------------------------------------------------------ |
-| **Bounty Status**       | The Bounty must be **Created** and **Published**, or **In Progress**.                        |
+| **Bounty Status**       | The Bounty must be **Created** and **Published**, or **In Progress**.    |
 | **Submission Window**   | The Bounty must be in **Submission Opens** status.                       |
 | **User Authentication** | The Talent must be logged in with a verified NEAR account.               |
 | **Eligibility**         | The Talent must meet all listing eligibility requirements (e.g. Region). |
-
+| **Talent Submission Rules**| Submission availability (e.g., “Submit Now”, “Edit Submission”) is determined by Sponsor-Side/Listing logic. See [Submission Rules](https://github.com/NEAR-DevHub/nearn/wiki/Submission-Rules#32-contributor-view)|
 ---
 
 ## **3. Access Flow**
@@ -105,6 +105,7 @@ Step 5 — Example Payload
 | **Database / API**       | Creates a record in `submission` table.                           |
 | **Activity Log**         | Logs event “User created a submission for Bounty {title}.”        |
 | **Sponsor View**         | Submission appears under the Bounty’s Submissions tab for review. |
+| **Status Logic**         | The submission enters the New state. See [Submission Statuses](https://github.com/NEAR-DevHub/nearn/wiki/Submission-Statuses#2-submission-statuses) for detailed status transitions and permissions. |
 
 ---
 
